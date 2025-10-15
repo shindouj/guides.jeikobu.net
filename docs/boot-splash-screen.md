@@ -42,9 +42,33 @@ When you reboot your Pi now, you should see the default Raspberry Pi splash scre
 
 ![Raspberry Pi default splash screen](https://b.chihi.ro/wtzQsM.png){ loading=lazy }
 
-## Customizing
+## Creating your own theme
 
-This is very simple. First, you need to get your own splash image on the Pi. For this guide, I will assume your splash image is somewhere on the Internet and you want to download it directly to your Pi. To do that, execute this command:
+To make your splash screen survive any future system updates, we will create our own theme based on the original one we just installed. (Thanks to @mjonuschat from the Voron Discord server for the suggestion!)
+
+To do that, let's copy all the files to a new directory:
+
+```bash
+sudo mkdir /usr/share/plymouth/themes/voron
+sudo cp /usr/share/plymouth/themes/pix/pix.script /usr/share/plymouth/themes/voron/voron.script
+echo -e "[Plymouth Theme]\nName=voron\nDescription=3D Printer Splash Screen\nModuleName=script\n\n[script]\nImageDir=/usr/share/plymouth/themes/voron\nScriptFile=/usr/share/plymouth/themes/voron/voron.script" | sudo tee /usr/share/plymouth/themes/voron/voron.plymouth
+```
+
+When you run the last command, verify that the output looks like this:
+
+![Correct contents of the Voron theme config file](https://b.chihi.ro/Tdhvbq.png){ loading=lazy }
+
+After that, verify your new theme folder contains two files named `voron` with different extensions:
+
+```bash
+ls /usr/share/plymouth/themes/voron
+```
+
+The result should look like this:
+
+![Correct contents of new Voron theme folder](https://b.chihi.ro/Sdg87l.png){ loading=lazy }
+
+Now, we need to add the splash image. First, you need to get your own splash image on the Pi. For this guide, I will assume your splash image is somewhere on the Internet and you want to download it directly to your Pi. To do that, execute this command:
 
 ```
 wget <url> -O splash.png
@@ -53,10 +77,16 @@ wget <url> -O splash.png
 e.g. `wget https://b.chihi.ro/juUSHP.png -O splash.png`. Then copy the splash image to the splash config directory:
 
 ```bash
-sudo cp splash.png /usr/share/plymouth/themes/pix/splash.png
+sudo cp splash.png /usr/share/plymouth/themes/voron/splash.png
 ```
 
-When you reboot now, your own splash screen should be displayed!
+The last step is to enable the new theme:
+
+```bash
+sudo plymouth-set-default-theme -R voron
+```
+
+When you reboot, you should see your new splash image displayed on the screen.
 
 ## Making the splash screen stay longer
 
