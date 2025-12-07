@@ -6,11 +6,22 @@ I have created [go2moon](https://github.com/shindouj/go2moon) - a simple script 
 to install it and manage updates through Moonraker. Sadly, the only way that could let you manage go2rtc from its official
 repo is to use the `executable` type of Moonraker updater which is unsupported in both Fluidd and Mainsail. 
 
+The script I have made will:
+- download the newest release,
+- create a system service that automatically starts go2rtc on boot,
+- automatically selects the correct architecture (32/64 bit, x86/ARM)
+- sets up the Moonraker updater and allows Moonraker to restart go2rtc on update,
+- creates a default config.
+
+Additionally, the repository automatically fetches the go2rtc's newest release and packs it in a Moonraker-compatible way.
+
 !!! danger "" 
     **DO NOT RUN THE FOLLOWING COMMAND DURING PRINTING.**
     It will restart Moonraker. It will kill your print. 
 
     You have been warned.
+
+Run the following command to install go2rtc:
 
 ```bash
 wget https://raw.githubusercontent.com/shindouj/go2moon/refs/heads/main/install.sh -O - | bash 
@@ -34,7 +45,7 @@ Click on it. It should look more or less like this:
 
 If that list contains `H.264` for you, congrats - your camera supports H.264 natively, meaning that
 you do not need to re-encode the video. In turn, that means that your resource usage will be extremely low
-when streaming. If it does not contain `H.264`, select any other format you wish.
+when streaming - even without a hardware encoder. If it does not contain `H.264`, select any other format you wish.
 
 Copy the URL string from the selected format. Go to the config tab and at the bottom of the file, add the following:
 
